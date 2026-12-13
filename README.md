@@ -84,7 +84,7 @@ After a Supabase project is deployed and tested:
 4. Configure SPA fallback/rewrite so `/r/<CODE>` serves `index.html` (for Vercel, a rewrite to `/` may be added in `vercel.json`). Verify a cold-load invite URL after deployment.
 5. Redeploy after changing browser variables. Keep the service-role key and JWT secret exclusively in Supabase Edge Function secrets.
 
-The public GitHub source repository is [github.com/mishravishesh42-lgtm/open-chess](https://github.com/mishravish42-lgtm/open-chess). No Supabase project or Vercel deployment/domain was available in this session; consequently there is no live play URL yet.
+The public GitHub source repository is [github.com/mishravishesh42-lgtm/open-chess](https://github.com/mishravishesh42-lgtm/open-chess). No Supabase project or Vercel deployment/domain was available in this session; consequently there is no live play URL yet.
 
 ## Verification and measurements
 
@@ -120,7 +120,7 @@ The entries below distinguish executed checks from pending environment/device te
 | Server flag fall and displayed clock | **Pending** | Edge Function not deployed/runtime-tested |
 | Lighthouse scores, FCP/TTI/CLS, 6x CPU frame budget | **Pending** | No measurement run |
 | Dark/light screenshot evidence | **Pending** | Theme code exists; screenshots not captured |
-| Public GitHub repo | **Pass** | [mishravish42-lgtm/open-chess](https://github.com/mishravish42-lgtm/open-chess), pushed on 2026-12-13 |
+| Public GitHub repo | **Pass** | [mishravishesh42-lgtm/open-chess](https://github.com/mishravishesh42-lgtm/open-chess), pushed on 2026-12-13 |
 | Production URL | **Blocked / not done** | No Supabase project or Vercel deployment/domain context |
 
 ## Project layout
