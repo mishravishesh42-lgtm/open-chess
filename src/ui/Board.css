@@ -1,0 +1,66 @@
+.board-wrap {
+  position: relative;
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+.chessboard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 0 0 1px rgb(20 22 26 / 15%);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.board-grid,
+.piece-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+}
+.piece-layer { display: block; pointer-events: none; contain: layout paint; }
+.board-square { position: relative; display: grid; min-width: 0; min-height: 0; padding: 0; place-items: center; border: 0; border-radius: 0; color: inherit; cursor: pointer; outline: none; }
+.board-square--light { background: var(--board-light); }
+.board-square--dark { background: var(--board-dark); }
+.board-square.is-last-move::before,
+.board-square.is-selected::before,
+.board-square.is-check::before { position: absolute; inset: 0; content: ""; pointer-events: none; }
+.board-square.is-last-move::before { background: rgb(243 217 89 / 28%); }
+.board-square.is-selected::before { box-shadow: inset 0 0 0 3px rgb(86 133 83 / 82%); }
+.board-square.is-check::before { background: radial-gradient(circle, rgb(210 65 58 / 48%) 8%, rgb(210 65 58 / 18%) 68%, transparent 100%); }
+.board-square:focus-visible { z-index: 2; box-shadow: inset 0 0 0 3px #f7f1ca; }
+.board-coordinate { position: absolute; z-index: 1; color: rgb(32 39 31 / 68%); font-size: clamp(8px, 1.7vw, 11px); font-weight: 650; line-height: 1; pointer-events: none; }
+.board-square--dark .board-coordinate { color: rgb(247 244 226 / 78%); }
+.board-coordinate--rank { inset-inline-start: 4px; inset-block-start: 3px; }
+.board-coordinate--file { inset-inline-end: 4px; inset-block-end: 3px; }
+.move-dot { width: 25%; aspect-ratio: 1; border-radius: 50%; background: rgb(38 49 34 / 31%); pointer-events: none; }
+.capture-ring { position: absolute; inset: 4%; border: max(3px, 0.75vw) solid rgb(38 49 34 / 32%); border-radius: 50%; pointer-events: none; }
+.board-piece { position: absolute; top: 0; left: 0; display: grid; width: 12.5%; height: 12.5%; place-items: center; pointer-events: auto; will-change: transform; transition: transform 140ms ease-out, opacity 120ms ease-out; cursor: grab; }
+.board-piece svg { display: block; width: 89%; height: 89%; overflow: visible; }
+.board-piece--white { color: #fffdf6; --piece-outline: #4a4c43; }
+.board-piece--black { color: #292c29; --piece-outline: #f0eedf; }
+.board-piece.is-dragging { z-index: 4; transition: none; cursor: grabbing; }
+.board-piece:active { cursor: grabbing; }
+.board-notice { position: absolute; z-index: 5; bottom: 12px; left: 50%; max-width: calc(100% - 24px); margin: 0; padding: 9px 13px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-raised); color: var(--text); font-size: 13px; text-align: center; transform: translateX(-50%); box-shadow: 0 6px 20px rgb(0 0 0 / 14%); }
+.promotion-backdrop { position: absolute; z-index: 6; inset: 0; display: grid; place-items: center; background: rgb(17 19 21 / 42%); }
+.promotion-card { width: min(290px, calc(100% - 24px)); padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-raised); box-shadow: 0 12px 36px rgb(0 0 0 / 24%); }
+.promotion-card p { margin: 0 0 14px; color: var(--text); font-size: 14px; font-weight: 650; }
+.promotion-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.promotion-choice { display: grid; min-width: 44px; min-height: 44px; aspect-ratio: 1; padding: 4px; place-items: center; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: inherit; cursor: pointer; }
+.promotion-choice svg { width: 100%; height: 100%; }
+.promotion-choice.piece--white { color: #fffdf6; --piece-outline: #4a4c43; }
+.promotion-choice.piece--black { color: #292c29; --piece-outline: #f0eedf; }
+.promotion-choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .board-square--light:hover { background-color: #f0f0d6; }
+  .board-square--dark:hover { background-color: #789568; }
+  .board-piece:hover { cursor: grab; }
+}
+@media (prefers-reduced-motion: reduce) { .board-piece { transition: none; } }

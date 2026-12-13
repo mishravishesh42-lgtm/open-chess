@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14161a" />
+    <meta name="description" content="A calm, fast chess room for two. Make a room, share the code, and play." />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>Open Chess — Make a room. Meet at the board.</title>
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="piece-p" viewBox="0 0 100 100"><g fill="currentColor" stroke="var(--piece-outline,currentColor)" stroke-width="4" stroke-linejoin="round"><circle cx="50" cy="24" r="12"/><path d="M40 39c-3 10 4 17 8 22-7 7-14 14-16 23h36c-2-9-9-16-16-23 4-5 11-12 8-22z"/><path d="M28 84h44v8H28z"/></g></symbol>
+      <symbol id="piece-n" viewBox="0 0 100 100"><g fill="currentColor" stroke="var(--piece-outline,currentColor)" stroke-width="4" stroke-linejoin="round"><path d="M25 83h52v9H25z"/><path d="M31 82c1-12 9-20 16-28-8-9-10-20-8-34 13 2 25 8 34 17 9 10 11 22 7 45z"/><circle cx="61" cy="37" r="2.5" fill="var(--piece-outline,currentColor)"/></g></symbol>
+      <symbol id="piece-b" viewBox="0 0 100 100"><g fill="currentColor" stroke="var(--piece-outline,currentColor)" stroke-width="4" stroke-linejoin="round"><path d="M29 84h42v8H29z"/><path d="M50 12c-7 13-19 22-19 38 0 11 8 20 19 25 11-5 19-14 19-25 0-16-12-25-19-38z"/><path d="M40 31l20 20" fill="none"/><path d="M34 80h32"/></g></symbol>
+      <symbol id="piece-r" viewBox="0 0 100 100"><g fill="currentColor" stroke="var(--piece-outline,currentColor)" stroke-width="4" stroke-linejoin="round"><path d="M25 18h12v12h-12zM44 18h12v12h-12zM63 18h12v12h-12z"/><path d="M29 32h42l-4 14v26l8 10H25l8-10V46z"/><path d="M28 82h44v9H28z"/></g></symbol>
+      <symbol id="piece-q" viewBox="0 0 100 100"><g fill="currentColor" stroke="var(--piece-outline,currentColor)" stroke-width="4" stroke-linejoin="round"><circle cx="25" cy="23" r="7"/><circle cx="50" cy="15" r="7"/><circle cx="75" cy="23" r="7"/><path d="M28 31l11 12 11-22 11 22 11-12-6 42H34z"/><path d="M29 77h42v8H29zM26 86h48v7H26z"/></g></symbol>
+      <symbol id="piece-k" viewBox="0 0 100 100"><g fill="currentColor" stroke="var(--piece-outline,currentColor)" stroke-width="4" stroke-linejoin="round"><path d="M46 9h8v10h10v8H54v10h-8V27H36v-8h10z"/><path d="M32 42c0-9 8-13 18-13s18 4 18 13c0 8-4 14-10 19l8 19H34l8-19c-6-5-10-11-10-19z"/><path d="M27 80h46v8H27zM24 89h52v7H24z"/></g></symbol>
+    </svg>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
