@@ -2,7 +2,7 @@
 
 A browser-only, responsive chess room app built with React 18, Vite, strict TypeScript, `chess.js`, and Supabase Postgres/Realtime/Edge Functions. Guests create or join a two-player room using a six-character code; no account or install is required.
 
-> **Implementation status:** this workspace contains the frontend, room client, SQL migration, and Edge Function source. The app has not been connected to a real Supabase project, the Edge Function has not been deployed/validated in Supabase's Deno runtime, and the full two-device game flow has not been tested. It is not yet a production deployment. No public URL or repository has been created.
+> **Implementation status:** the source is published at [github.com/mishravishesh42-lgtm/open-chess](https://github.com/mishravishesh42-lgtm/open-chess). The app has not been connected to a real Supabase project, the Edge Function has not been deployed/validated in Supabase's Deno runtime, and the full two-device game flow has not been tested. It is not yet a production deployment; no live play URL is available.
 
 ## Features in the current code
 
@@ -84,7 +84,7 @@ After a Supabase project is deployed and tested:
 4. Configure SPA fallback/rewrite so `/r/<CODE>` serves `index.html` (for Vercel, a rewrite to `/` may be added in `vercel.json`). Verify a cold-load invite URL after deployment.
 5. Redeploy after changing browser variables. Keep the service-role key and JWT secret exclusively in Supabase Edge Function secrets.
 
-No Vercel project, Supabase credentials, GitHub connector/repository, or domain was available in this session; consequently there is no live URL or public repository to report yet.
+The public GitHub source repository is [github.com/mishravishesh42-lgtm/open-chess](https://github.com/mishravish42-lgtm/open-chess). No Supabase project or Vercel deployment/domain was available in this session; consequently there is no live play URL yet.
 
 ## Verification and measurements
 
@@ -120,7 +120,8 @@ The entries below distinguish executed checks from pending environment/device te
 | Server flag fall and displayed clock | **Pending** | Edge Function not deployed/runtime-tested |
 | Lighthouse scores, FCP/TTI/CLS, 6x CPU frame budget | **Pending** | No measurement run |
 | Dark/light screenshot evidence | **Pending** | Theme code exists; screenshots not captured |
-| Public GitHub repo and production URL | **Blocked / not done** | No authorized repository, Supabase project, or Vercel deployment context |
+| Public GitHub repo | **Pass** | [mishravish42-lgtm/open-chess](https://github.com/mishravish42-lgtm/open-chess), pushed on 2026-12-13 |
+| Production URL | **Blocked / not done** | No Supabase project or Vercel deployment/domain context |
 
 ## Project layout
 
